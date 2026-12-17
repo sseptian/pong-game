@@ -29,7 +29,7 @@ No build tools or dependencies are required.
 pong-game/
 ├── index.html   # Game page and interface
 ├── style.css    # Layout and visual styling
-├── script.js    # Game loop, controls, scoring, and AI
+├── script.js    # Game loop, controls, scoring, audio, and AI
 └── README.md    # Project documentation
 ```
 
@@ -42,14 +42,18 @@ pong-game/
 | Pause / resume | Space |
 | Restart match | Restart button |
 | Mobile movement | Drag on the court |
+| Background music | Music button |
+| Sound effects | Sound button |
 
 ## Audio
 
-The background loop and sound effects are generated in the browser with the Web Audio API. No external music files or copyrighted tracks are used. Use the **Music** and **Sound** buttons to control them independently.
+The background loop and sound effects are generated in the browser with the Web Audio API. No external music files or copyrighted tracks are used. Use the **Music** and **Sound** buttons to control them independently. Audio starts after the first user interaction because browsers block autoplay by default.
 
 ## Demo
 
-A gameplay demo video is planned for this section. The MP4 needs to be uploaded as a GitHub attachment first so the README can embed a permanent GitHub-hosted link.
+Watch the gameplay demo:
+
+https://github.com/user-attachments/assets/bdf4c827-92ba-4a9b-a1a5-86dae5468e88
 
 ## Technologies
 
@@ -57,3 +61,4 @@ A gameplay demo video is planned for this section. The MP4 needs to be uploaded 
 - CSS3
 - JavaScript
 - HTML Canvas API
+- Web Audio API
