@@ -8,6 +8,94 @@ const overlayTitle = document.getElementById('overlayTitle');
 const overlayText = document.getElementById('overlayText');
 const startButton = document.getElementById('startButton');
 const restartButton = document.getElementById('restartButton');
+const musicButton = document.getElementById('musicButton');
+const soundButton = document.getElementById('soundButton');
+
+// Audio is generated locally with Web Audio. No external tracks or downloads.
+let audioContext = null;
+let soundEnabled = true;
+let musicEnabled = false;
+let musicTimer = null;
+let musicStep = 0;
+
+function getAudioContext() {
+  if (!audioContext) {
+    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+    if (AudioContextClass) audioContext = new AudioContextClass();
+  }
+  if (audioContext && audioContext.state === 'suspended') audioContext.resume();
+  return audioContext;
+}
+
+function tone(frequency, duration = 0.08, type = 'sine', volume = 0.045, slide = 1) {
+  if (!soundEnabled) return;
+  const audio = getAudioContext();
+  if (!audio) return;
+  const oscillator = audio.createOscillator();
+  const gain = audio.createGain();
+  const now = audio.currentTime;
+  oscillator.type = type;
+  oscillator.frequency.setValueAtTime(frequency, now);
+  oscillator.frequency.exponentialRampToValueAtTime(Math.max(30, frequency * slide), now + duration);
+  gain.gain.setValueAtTime(volume, now);
+  gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+  oscillator.connect(gain);
+  gain.connect(audio.destination);
+  oscillator.start(now);
+  oscillator.stop(now + duration);
+}
+
+function startMusic() {
+  const audio = getAudioContext();
+  if (!audio || musicTimer) return;
+  musicEnabled = true;
+  musicButton.textContent = '♫ Music: On';
+  musicButton.classList.add('active');
+  musicButton.setAttribute('aria-pressed', 'true');
+  // A quiet, original arcade-style synth loop.
+  const notes = [220, 261.63, 329.63, 293.66, 196, 246.94, 293.66, 261.63];
+  const playStep = () => {
+    if (!musicEnabled || !audioContext) return;
+    const note = notes[musicStep % notes.length];
+    const osc = audioContext.createOscillator();
+    const gain = audioContext.createGain();
+    const now = audioContext.currentTime;
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(note, now);
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.linearRampToValueAtTime(0.018, now + 0.04);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.42);
+    osc.connect(gain);
+    gain.connect(audioContext.destination);
+    osc.start(now);
+    osc.stop(now + 0.44);
+    musicStep++;
+  };
+  playStep();
+  musicTimer = window.setInterval(playStep, 460);
+}
+
+function stopMusic() {
+  musicEnabled = false;
+  if (musicTimer) window.clearInterval(musicTimer);
+  musicTimer = null;
+  musicButton.textContent = '♫ Music: Off';
+  musicButton.classList.remove('active');
+  musicButton.setAttribute('aria-pressed', 'false');
+}
+
+function toggleMusic() {
+  getAudioContext();
+  if (musicEnabled) stopMusic();
+  else startMusic();
+}
+
+function toggleSound() {
+  soundEnabled = !soundEnabled;
+  soundButton.textContent = soundEnabled ? '♪ Sound: On' : '♪ Sound: Off';
+  soundButton.classList.toggle('active', soundEnabled);
+  soundButton.setAttribute('aria-pressed', String(soundEnabled));
+}
 
 const WIDTH = canvas.width;
 const HEIGHT = canvas.height;
@@ -52,6 +140,8 @@ function showOverlay(kicker, title, message, buttonText) {
 }
 
 function startGame() {
+  getAudioContext();
+  if (musicEnabled) startMusic();
   if (gameOver) {
     playerScore = 0;
     aiScore = 0;
@@ -112,6 +202,7 @@ function updateBall(dt) {
 
   if (ball.y - BALL_SIZE / 2 <= 0 || ball.y + BALL_SIZE / 2 >= HEIGHT) {
     ball.vy *= -1;
+    tone(520, 0.045, 'square', 0.018, 0.82);
     ball.y = Math.max(BALL_SIZE / 2, Math.min(HEIGHT - BALL_SIZE / 2, ball.y));
   }
 
@@ -132,6 +223,7 @@ function updateBall(dt) {
     const angle = hitPosition * (Math.PI / 3);
     ball.vx = Math.cos(angle) * speed * direction;
     ball.vy = Math.sin(angle) * speed;
+    tone(hitPlayer ? 680 : 440, 0.065, 'square', 0.035, 0.72);
     ball.x = hitPlayer ? player.x + PADDLE_WIDTH + BALL_SIZE / 2 : ai.x - BALL_SIZE / 2;
   }
 
@@ -185,7 +277,10 @@ function frame(timestamp) {
 }
 
 startButton.addEventListener('click', startGame);
+musicButton.addEventListener('click', toggleMusic);
+soundButton.addEventListener('click', toggleSound);
 restartButton.addEventListener('click', () => {
+  getAudioContext();
   playerScore = 0;
   aiScore = 0;
   gameOver = false;
