@@ -58,6 +58,9 @@ canvas { display:block; width:100%; height:auto; aspect-ratio:9/5; touch-action:
 .key { display:inline-grid; place-items:center; min-width:23px; height:23px; padding:0 5px; border:1px solid #3a4a61; border-bottom-width:2px; border-radius:5px; color:#d5dfec; font:10px 'DM Mono',monospace; }
 .space-key { min-width:50px; }
 .control-copy { margin:0 3px; }
+.audio-controls { display:flex; align-items:center; gap:7px; }
+.audio-button { border:1px solid #3a4a61; border-radius:6px; background:#172337; color:#aab7c9; padding:6px 9px; font:11px 'Space Grotesk',sans-serif; cursor:pointer; }
+.audio-button.active { border-color:#a7f36b88; color:var(--accent); background:#a7f36b12; }
 .text-button { border:0; background:none; color:var(--accent); font:600 12px 'Space Grotesk',sans-serif; cursor:pointer; padding:5px; }
 .mobile-hint { display:none; color:var(--muted); text-align:center; font-size:11px; margin-top:14px; }
 @media (max-width:600px) {
@@ -72,5 +75,6 @@ canvas { display:block; width:100%; height:auto; aspect-ratio:9/5; touch-action:
   .score { font-size:25px; }
   .game-footer { flex-wrap:wrap; justify-content:center; }
   .footer-hint { display:none; }
+  .audio-controls { order:3; width:100%; justify-content:center; }
   .mobile-hint { display:block; }
 }
