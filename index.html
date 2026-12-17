@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101827">
+  <title>Pong Game</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="game-shell">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="Pong Game home"><span class="brand-mark">P</span> PONG<span class="brand-muted">/AI</span></a>
+      <span class="status"><span class="status-dot"></span> LOCAL MATCH</span>
+    </header>
+
+    <section class="intro">
+      <p class="eyebrow">CLASSIC ARCADE • PLAYER VS COMPUTER</p>
+      <h1>Ready to <span>rally?</span></h1>
+      <p class="subtitle">A little focus, a little timing, and don't let the ball get past you.</p>
+    </section>
+
+    <section class="scoreboard" aria-label="Game score">
+      <div class="player-label"><span class="player-icon"></span><div><span class="name">YOU</span><span class="role">PLAYER 01</span></div></div>
+      <div class="score"><span id="playerScore">0</span><span class="score-divider">:</span><span id="aiScore">0</span></div>
+      <div class="opponent-label"><div><span class="name">COMPUTER</span><span class="role">AI OPPONENT</span></div><span class="ai-icon">AI</span></div>
+    </section>
+
+    <section class="court-wrap">
+      <canvas id="gameCanvas" width="900" height="500" aria-label="Pong game court"></canvas>
+      <div class="game-overlay" id="overlay">
+        <div class="overlay-card">
+          <span class="overlay-kicker" id="overlayKicker">MATCH READY</span>
+          <h2 id="overlayTitle">Let's play.</h2>
+          <p id="overlayText">First to 5 points wins the match.</p>
+          <button id="startButton" class="primary-button">Start game <span>→</span></button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="game-footer">
+      <div class="controls"><span class="key">W</span><span class="key">S</span><span class="control-copy">or</span><span class="key">↑</span><span class="key">↓</span><span class="control-copy">to move</span></div>
+      <div class="footer-hint"><span class="key space-key">SPACE</span> pause / resume</div>
+      <button id="restartButton" class="text-button">↻ Restart</button>
+    </footer>
+    <p class="mobile-hint">On touch screens, drag your finger up or down on the court to move.</p>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
