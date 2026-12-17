@@ -11,6 +11,8 @@ A browser-based Pong game built with HTML, CSS, and JavaScript. Play against a c
 - Pause and resume with **Space**.
 - Restart button to reset the score.
 - Touch controls on mobile devices.
+- Original synthesized arcade background music (toggle on/off).
+- Sound effects for paddle hits, wall bounces, and scoring (toggle on/off).
 - Responsive layout for desktop and mobile screens.
 
 ## Run locally
@@ -19,7 +21,7 @@ No build tools or dependencies are required.
 
 1. Clone or download this repository.
 2. Open `index.html` in a modern web browser.
-3. Select **Start game**.
+3. Select **Start game**. The browser enables audio after your first interaction.
 
 ## Project structure
 
@@ -40,6 +42,14 @@ pong-game/
 | Pause / resume | Space |
 | Restart match | Restart button |
 | Mobile movement | Drag on the court |
+
+## Audio
+
+The background loop and sound effects are generated in the browser with the Web Audio API. No external music files or copyrighted tracks are used. Use the **Music** and **Sound** buttons to control them independently.
+
+## Demo
+
+A gameplay demo video is planned for this section. The MP4 needs to be uploaded as a GitHub attachment first so the README can embed a permanent GitHub-hosted link.
 
 ## Technologies
 
